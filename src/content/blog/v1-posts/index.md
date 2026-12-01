@@ -2,7 +2,7 @@
 title: "v1 Posts"
 description: "An archive of every blog post that shipped with astro-erudite v1."
 date: 2025-05-21
-image: ./assets/banner.png
+image: /images/blog/v1-posts/assets/banner.png
 authors:
   - enscribe
 ---

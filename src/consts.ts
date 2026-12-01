@@ -4,24 +4,10 @@ import GitHub from "@/assets/icons/github.svg"
 import RSS from "@/assets/icons/rss.svg"
 import Twitter from "@/assets/icons/twitter.svg"
 
-export const SITE = {
-  title: "astro-erudite",
-  description: "An opinionated, unstyled blogging template built with Astro.",
-  locale: "en-US",
-  dir: "ltr",
-  defaultPageImage: "/static/opengraph-image.png",
-  defaultPostImage: "/static/1200x630.png",
-} as const
-
-export const NAVIGATION = [
-  { href: "/blog", label: "Blog" },
-  { href: "/projects", label: "Projects" },
-  { href: "/authors", label: "Authors" },
-]
-
-export const SOCIALS: { href: string; label: string; icon: SvgComponent }[] = [
-  { href: "https://github.com/jktrn", label: "GitHub", icon: GitHub },
-  { href: "https://twitter.com/enscrbe", label: "Twitter", icon: Twitter },
-  { href: "mailto:jason@enscribe.dev", label: "Email", icon: Email },
-  { href: "/rss.xml", label: "RSS", icon: RSS },
-]
+import config from "./data/site.json"
+import Globe from "@/assets/icons/globe.svg"
+import Link from "@/assets/icons/link.svg"
+const icons: Record<string, SvgComponent> = { github: GitHub, twitter: Twitter, email: Email, rss: RSS, globe: Globe, link: Link }
+export const SITE = { ...config, dir: config.dir === "rtl" ? "rtl" as const : "ltr" as const }
+export const NAVIGATION = config.navigation ?? []
+export const SOCIALS = (config.socials ?? []).map(s => ({ ...s, icon: icons[s.icon] ?? Link }))

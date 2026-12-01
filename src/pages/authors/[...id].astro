@@ -4,7 +4,7 @@ import BlogCard from "@/components/BlogCard.astro"
 import MetaPage from "@/components/MetaPage.astro"
 import Layout from "@/layouts/Layout.astro"
 import { getPosts } from "@/lib/content"
-import { getCollection, type CollectionEntry } from "astro:content"
+import { getCollection, render, type CollectionEntry } from "astro:content"
 
 export async function getStaticPaths() {
   const authors = await getCollection("authors")
@@ -18,6 +18,7 @@ type Props = { author: CollectionEntry<"authors"> }
 
 const { author } = Astro.props
 const { name, bio } = author.data
+const { Content } = await render(author)
 
 const posts = (await getPosts()).filter((post) =>
   post.data.authors.some((ref) => ref.id === author.id),
@@ -32,6 +33,7 @@ const posts = (await getPosts()).filter((post) =>
     </ul>
   </header>
 
+  {author.body && <prose-content><Content /></prose-content>}
   <section>
     <h2>Posts</h2>
     {posts.length > 0 ? (

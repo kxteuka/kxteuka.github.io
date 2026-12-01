@@ -1,4 +1,5 @@
 ---
+import { SITE } from "@/consts"
 import BlogCard from "@/components/BlogCard.astro"
 import MetaPage from "@/components/MetaPage.astro"
 import Layout from "@/layouts/Layout.astro"
@@ -8,7 +9,7 @@ const posts = await getPosts()
 ---
 
 <Layout>
-  <MetaPage slot="head" title="Blog" />
+  <MetaPage slot="head" title={SITE.blogTitle} />
   <ul>
     {posts.map((post) => <BlogCard post={post} />)}
   </ul>

@@ -5,7 +5,7 @@ date: 2024-07-25
 order: 1
 tags:
   - v1.0.0
-image: "./assets/the-state-of-static-blogs.png"
+image: /images/blog/v1-posts/assets/the-state-of-static-blogs.png
 authors: ['enscribe']
 ---
 

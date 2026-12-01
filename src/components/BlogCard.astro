@@ -1,6 +1,6 @@
 ---
 import { formatDate } from "@/lib/utils"
-import { Image } from "astro:assets"
+import ContentImage from "@/components/ContentImage.astro"
 import { getEntries, type CollectionEntry } from "astro:content"
 
 type Props = { post: CollectionEntry<"blog"> }
@@ -12,7 +12,7 @@ const authors = await getEntries(post.data.authors)
 <li>
   {post.data.image && (
       <a href={`/blog/${post.id}`} tabindex="-1" aria-hidden="true">
-        <Image src={post.data.image} alt="" width={640} height={336} />
+        <ContentImage src={post.data.image} alt="" width={640} height={336} />
       </a>
     )}
   <entry-info>

@@ -4,7 +4,7 @@ description: "I've rebuilt my blogging template from scratch, and it's better in
 date: 2026-06-06
 authors:
   - enscribe
-image: ./assets/banner.png
+image: /images/blog/introducing-v2/assets/banner.png
 tags:
   - v2
 ---

@@ -1,0 +1,53 @@
+{
+  "title": "astro-erudite",
+  "description": "An opinionated, unstyled blogging template built with Astro.",
+  "locale": "en-US",
+  "dir": "ltr",
+  "url": "https://kateuka.org",
+  "logo": "",
+  "favicon": "",
+  "defaultPageImage": "/static/opengraph-image.png",
+  "defaultPostImage": "/static/1200x630.png",
+  "footer": "",
+  "navigation": [
+    {
+      "href": "/blog",
+      "label": "Blog"
+    },
+    {
+      "href": "/projects",
+      "label": "Projects"
+    },
+    {
+      "href": "/authors",
+      "label": "Authors"
+    }
+  ],
+  "socials": [
+    {
+      "href": "https://github.com/jktrn",
+      "label": "GitHub",
+      "icon": "github"
+    },
+    {
+      "href": "https://twitter.com/enscrbe",
+      "label": "Twitter",
+      "icon": "twitter"
+    },
+    {
+      "href": "mailto:jason@enscribe.dev",
+      "label": "Email",
+      "icon": "email"
+    },
+    {
+      "href": "/rss.xml",
+      "label": "RSS",
+      "icon": "rss"
+    }
+  ],
+  "blogTitle": "Blog",
+  "projectsTitle": "Projects",
+  "authorsTitle": "Authors",
+  "tagsTitle": "Tags",
+  "notFound": "This page does not exist."
+}

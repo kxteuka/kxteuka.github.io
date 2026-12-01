@@ -5,7 +5,7 @@ date: 2025-03-21
 order: 2
 tags:
   - v1.3.0
-image: "./assets/rehype-patch.png"
+image: /images/blog/v1-posts/assets/rehype-patch.png
 authors:
   - enscribe
 ---

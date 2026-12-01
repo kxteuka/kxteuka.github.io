@@ -1,0 +1,15 @@
+---
+import Layout from "@/layouts/Layout.astro"
+import MetaPage from "@/components/MetaPage.astro"
+import { getCollection, render } from "astro:content"
+export async function getStaticPaths() {
+  const reserved = /^(blog|projects|authors|tags|404|rss\.xml|robots\.txt|images|static)(\/|$)/
+  return (await getCollection("pages", ({data, id}) => !data.draft && !reserved.test(id))).map(page => ({ params: { slug: page.id }, props: { page } }))
+}
+const { page } = Astro.props
+const { Content } = await render(page)
+---
+<Layout crumbs={[{label: page.data.title, href: `/${page.id}`}]}>
+  <MetaPage slot="head" title={page.data.title} description={page.data.description} image={page.data.image} />
+  <prose-content><h1>{page.data.title}</h1>{page.data.image && <img src={page.data.image} alt={page.data.title} />}<Content /></prose-content>
+</Layout>

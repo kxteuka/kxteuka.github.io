@@ -5,7 +5,7 @@ date: 2025-04-24
 order: 3
 tags:
   - v1.5.0
-image: "./assets/callouts-component.png"
+image: /images/blog/v1-posts/assets/callouts-component.png
 authors:
   - enscribe
 ---

@@ -7,7 +7,7 @@ import TableOfContents from "@/components/TableOfContents.astro"
 import Layout from "@/layouts/Layout.astro"
 import { getPosts, getSubposts, pageTitle } from "@/lib/content"
 import { formatDate, isSubpost, subpostSlug } from "@/lib/utils"
-import { Image } from "astro:assets"
+import ContentImage from "@/components/ContentImage.astro"
 import { getEntries, render, type CollectionEntry } from "astro:content"
 
 export async function getStaticPaths() {
@@ -115,7 +115,7 @@ if (isSubpost(post.id)) {
         </header>
         {entry.data.image && (
           <post-banner>
-            <Image
+            <ContentImage
               src={entry.data.image}
               alt={entry.data.title}
               width={1200}

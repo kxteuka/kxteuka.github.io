@@ -11,8 +11,10 @@ import { externalLinks } from "./src/lib/external-links"
 import { headingNamespace } from "./src/lib/heading-namespace"
 import { headingAnchors } from "./src/lib/heading-anchors"
 
+import site from "./src/data/site.json"
+
 export default defineConfig({
-  site: "https://astro-erudite.vercel.app",
+  site: site.url,
   compressHTML: true,
   prefetch: { prefetchAll: true },
   integrations: [

@@ -5,7 +5,7 @@ date: 2025-05-21
 order: 4
 tags:
   - v1.6.0
-image: "./assets/mobile-nav-and-subposts.png"
+image: /images/blog/v1-posts/assets/mobile-nav-and-subposts.png
 authors:
   - enscribe
 ---

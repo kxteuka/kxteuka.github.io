@@ -30,8 +30,10 @@ const blog = defineCollection({
       order: z.number().optional(),
       tags: z.array(z.string()).optional(),
       authors: z.array(reference("authors")),
-      image: image().optional(),
+      image: z.union([z.string().startsWith("/"), image()]).optional(),
       draft: z.boolean().optional(),
+      featured: z.boolean().default(false),
+      updatedDate: z.coerce.date().optional(),
     }),
 })
 
@@ -46,10 +48,14 @@ const projects = defineCollection({
       description: z.string(),
       link: z.url(),
       tags: z.array(z.string()).optional(),
-      image: image().optional(),
+      image: z.union([z.string().startsWith("/"), image()]).optional(),
       startDate: z.coerce.date().optional(),
       endDate: z.coerce.date().optional(),
     }),
 })
 
-export const collections = { blog, authors, projects }
+const pages = defineCollection({
+  loader: glob({ pattern: "**/[^_]*.md", base: "./src/content/pages" }),
+  schema: z.object({ title: z.string(), description: z.string().optional(), image: z.string().optional(), draft: z.boolean().optional() }),
+})
+export const collections = { blog, authors, projects, pages }

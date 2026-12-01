@@ -1,60 +1,356 @@
-
 media:
   input: public/images
   output: /images
-  categories: [image]
-
+  categories:
+  - image
+settings:
+  content:
+    merge: true
 content:
-  - name: posts
-    label: Artículos
-    type: collection
-    path: src/content/blog
-    filename: "{primary}.md"
-    format: yaml-frontmatter
-
-    view:
-      primary: title
-      fields: [title, pubDate, draft]
-
+- name: site
+  label: Configuración general
+  type: file
+  path: src/data/site.json
+  fields:
+  - name: title
+    label: Nombre de la web
+    type: string
+    required: true
+  - name: description
+    label: Descripción SEO
+    type: text
+    required: true
+  - name: url
+    label: URL pública
+    type: string
+    required: true
+  - name: locale
+    label: Idioma
+    type: string
+    required: true
+  - name: dir
+    label: Dirección
+    type: select
+    options:
+      values:
+      - ltr
+      - rtl
+    required: true
+  - name: logo
+    label: Logotipo
+    type: image
+  - name: favicon
+    label: Favicon
+    type: image
+  - name: defaultPageImage
+    label: Imagen SEO de páginas
+    type: image
+  - name: defaultPostImage
+    label: Imagen SEO de artículos
+    type: image
+  - name: footer
+    label: Texto del pie de página
+    type: string
+  - name: navigation
+    label: Menú
+    type: object
     fields:
-      - name: title
-        label: Título
-        type: string
-        required: true
-
-      - name: description
-        label: Descripción
-        type: text
-        required: true
-
-      - name: pubDate
-        label: Fecha de publicación
-        type: date
-        required: true
-
-      - name: updatedDate
-        label: Fecha de actualización
-        type: date
-
-      - name: heroImage
-        label: Imagen de portada
-        type: image
-
-      - name: tags
-        label: Etiquetas
-        type: string
-        list: true
-
-      - name: draft
-        label: Borrador
-        type: boolean
-        default: false
-
-      - name: featured
-        label: Artículo destacado
-        type: boolean
-        default: false
-
-      - name: body
-        label: Contenido del artículo
-        type: rich-text
+    - &id001
+      name: label
+      label: Nombre
+      type: string
+      required: true
+    - &id002
+      name: href
+      label: Enlace
+      type: string
+      required: true
+    list: true
+  - name: socials
+    label: Redes sociales
+    type: object
+    fields:
+    - *id001
+    - *id002
+    - name: icon
+      label: Icono
+      type: select
+      options:
+        values:
+        - github
+        - twitter
+        - email
+        - rss
+        - globe
+        - link
+    list: true
+  - name: blogTitle
+    label: Título del blog
+    type: string
+    required: true
+  - name: projectsTitle
+    label: Título de proyectos
+    type: string
+    required: true
+  - name: authorsTitle
+    label: Título de autores
+    type: string
+    required: true
+  - name: tagsTitle
+    label: Título de etiquetas
+    type: string
+    required: true
+  - name: notFound
+    label: Mensaje de error 404
+    type: string
+    required: true
+  operations: false
+- name: home
+  label: Inicio
+  type: file
+  path: src/content/home.md
+  fields:
+  - name: title
+    label: Título
+    type: string
+    required: true
+  - name: subtitle
+    label: Subtítulo
+    type: string
+  - name: image
+    label: Imagen
+    type: image
+  - name: showFeatured
+    label: Mostrar destacados
+    type: boolean
+    default: false
+  - name: featuredTitle
+    label: Título de destacados
+    type: string
+  - name: body
+    label: Contenido
+    type: rich-text
+  operations: false
+- name: posts
+  label: Artículos
+  type: collection
+  path: src/content/blog
+  filename: '{primary}.md'
+  format: yaml-frontmatter
+  view:
+    primary: title
+    fields:
+    - title
+  fields:
+  - name: title
+    label: Título
+    type: string
+    required: true
+  - name: description
+    label: Descripción
+    type: text
+    required: true
+  - name: date
+    label: Fecha de publicación
+    type: date
+    required: true
+  - name: updatedDate
+    label: Fecha de actualización
+    type: date
+  - name: image
+    label: Imagen
+    type: image
+  - name: authors
+    label: IDs de autores (nombre de archivo sin .md)
+    type: string
+    list:
+      min: 1
+    required: true
+  - name: tags
+    label: Etiquetas
+    type: string
+    list: true
+  - name: order
+    label: Orden en serie
+    type: number
+  - name: draft
+    label: Borrador
+    type: boolean
+    default: false
+  - name: featured
+    label: Destacado
+    type: boolean
+    default: false
+  - name: body
+    label: Contenido
+    type: rich-text
+  subfolders: true
+  exclude:
+  - '**/assets/**'
+- name: authors
+  label: Autores
+  type: collection
+  path: src/content/authors
+  filename: '{primary}.md'
+  format: yaml-frontmatter
+  view:
+    primary: name
+    fields:
+    - name
+  fields:
+  - name: name
+    label: Nombre
+    type: string
+    required: true
+  - name: pronouns
+    label: Pronombres
+    type: string
+  - name: avatar
+    label: Avatar (URL o /images/...)
+    type: string
+    required: true
+  - name: bio
+    label: Biografía
+    type: text
+  - name: mail
+    label: Correo
+    type: string
+  - name: socials
+    label: Redes
+    type: object
+    fields:
+    - name: website
+      label: Web
+      type: string
+    - name: github
+      label: GitHub
+      type: string
+    - name: twitter
+      label: Twitter
+      type: string
+  - name: body
+    label: Contenido
+    type: rich-text
+  subfolders: false
+- name: projects
+  label: Proyectos
+  type: collection
+  path: src/content/projects
+  filename: '{primary}.md'
+  format: yaml-frontmatter
+  view:
+    primary: name
+    fields:
+    - name
+  fields:
+  - name: name
+    label: Nombre
+    type: string
+    required: true
+  - name: description
+    label: Descripción
+    type: text
+    required: true
+  - name: link
+    label: Enlace
+    type: string
+    required: true
+  - name: image
+    label: Imagen
+    type: image
+  - name: tags
+    label: Etiquetas
+    type: string
+    list: true
+  - name: startDate
+    label: Inicio
+    type: date
+  - name: endDate
+    label: Fin
+    type: date
+  subfolders: false
+- name: pages
+  label: Páginas
+  type: collection
+  path: src/content/pages
+  filename: '{primary}.md'
+  format: yaml-frontmatter
+  view:
+    primary: title
+    fields:
+    - title
+  fields:
+  - name: title
+    label: Título
+    type: string
+    required: true
+  - name: description
+    label: Descripción SEO
+    type: text
+  - name: image
+    label: Imagen
+    type: image
+  - name: draft
+    label: Borrador
+    type: boolean
+    default: false
+  - name: body
+    label: Contenido
+    type: rich-text
+  subfolders: false
+- name: appearance
+  label: Apariencia
+  type: file
+  path: src/data/appearance.json
+  fields:
+  - name: background
+    label: Fondo claro
+    type: string
+    required: true
+    description: 'Color hexadecimal #RRGGBB'
+  - name: darkBackground
+    label: Fondo oscuro
+    type: string
+    required: true
+    description: 'Color hexadecimal #RRGGBB'
+  - name: foreground
+    label: Texto claro
+    type: string
+    required: true
+    description: 'Color hexadecimal #RRGGBB'
+  - name: darkForeground
+    label: Texto oscuro
+    type: string
+    required: true
+    description: 'Color hexadecimal #RRGGBB'
+  - name: accent
+    label: Acento claro
+    type: string
+    required: true
+    description: 'Color hexadecimal #RRGGBB'
+  - name: darkAccent
+    label: Acento oscuro
+    type: string
+    required: true
+    description: 'Color hexadecimal #RRGGBB'
+  - name: muted
+    label: Texto secundario claro
+    type: string
+    required: true
+    description: 'Color hexadecimal #RRGGBB'
+  - name: darkMuted
+    label: Texto secundario oscuro
+    type: string
+    required: true
+    description: 'Color hexadecimal #RRGGBB'
+  - name: border
+    label: Borde claro
+    type: string
+    required: true
+    description: 'Color hexadecimal #RRGGBB'
+  - name: darkBorder
+    label: Borde oscuro
+    type: string
+    required: true
+    description: 'Color hexadecimal #RRGGBB'
+  operations: false

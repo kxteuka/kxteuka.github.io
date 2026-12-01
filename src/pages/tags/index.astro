@@ -1,4 +1,5 @@
 ---
+import { SITE } from "@/consts"
 import MetaPage from "@/components/MetaPage.astro"
 import Layout from "@/layouts/Layout.astro"
 import { getTags } from "@/lib/content"
@@ -6,8 +7,8 @@ import { getTags } from "@/lib/content"
 const tags = await getTags()
 ---
 
-<Layout crumbs={[{ label: "Tags", href: "/tags" }]}>
-  <MetaPage slot="head" title="Tags" noindex />
+<Layout crumbs={[{ label: SITE.tagsTitle, href: "/tags" }]}>
+  <MetaPage slot="head" title={SITE.tagsTitle} noindex />
   <ul>
     {[...tags].map(([tag, posts]) => (
         <li>

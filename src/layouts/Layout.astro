@@ -18,14 +18,26 @@ import "@/styles/shape.css"
 import Footer from "@/components/Footer.astro"
 import MetaHead from "@/components/MetaHead.astro"
 import Sidebar from "@/components/Sidebar.astro"
+import appearance from "@/data/appearance.json"
 import { SITE } from "@/consts"
 
 type Props = { crumbs?: { label: string; href: string }[] }
 
 const { crumbs } = Astro.props
+const color = (value: string | undefined, fallback: string) => /^#[0-9a-f]{6}$/i.test(value ?? "") ? value : fallback
+const pair = (a: string, b: string, x: string, y: string) => `light-dark(${color(a,x)}, ${color(b,y)})`
+const theme = {
+  "--background": pair(appearance.background, appearance.darkBackground, "#fcfcfc", "#111111"),
+  "--foreground": pair(appearance.foreground, appearance.darkForeground, "#202020", "#eeeeee"),
+  "--primary": pair(appearance.accent, appearance.darkAccent, "#202020", "#eeeeee"),
+  "--primary-foreground": pair(appearance.background, appearance.darkBackground, "#fcfcfc", "#111111"),
+  "--muted-foreground": pair(appearance.muted, appearance.darkMuted, "#646464", "#b4b4b4"),
+  "--border": pair(appearance.border, appearance.darkBorder, "#d9d9d9", "#3a3a3a"),
+}
+
 ---
 
-<html lang={SITE.locale} dir={SITE.dir}>
+<html lang={SITE.locale} dir={SITE.dir} style={theme}>
   <MetaHead>
     <slot name="head" />
   </MetaHead>

@@ -1,4 +1,5 @@
 ---
+import { SITE } from "@/consts"
 import MetaPage from "@/components/MetaPage.astro"
 import ProjectCard from "@/components/ProjectCard.astro"
 import Layout from "@/layouts/Layout.astro"
@@ -11,7 +12,7 @@ const projects = (await getCollection("projects")).sort(
 ---
 
 <Layout>
-  <MetaPage slot="head" title="Projects" />
+  <MetaPage slot="head" title={SITE.projectsTitle} />
   <ul>
     {projects.map((project) => <ProjectCard project={project} />)}
   </ul>

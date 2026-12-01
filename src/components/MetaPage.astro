@@ -6,6 +6,7 @@ type Props = {
   title?: string
   description?: string
   noindex?: boolean
+  image?: string
 }
 
 const { title, description = SITE.description, noindex = false } = Astro.props
@@ -14,7 +15,7 @@ const base = Astro.site ?? new URL(Astro.url.origin)
 const ogTitle = title ?? SITE.title
 const fullTitle = title ? pageTitle(title) : SITE.title
 const canonical = new URL(Astro.url.pathname, base)
-const ogImage = new URL(SITE.defaultPageImage, base)
+const ogImage = new URL(Astro.props.image || SITE.defaultPageImage, base)
 ---
 
 <title>{fullTitle}</title>

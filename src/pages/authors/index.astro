@@ -1,4 +1,5 @@
 ---
+import { SITE } from "@/consts"
 import AuthorCard from "@/components/AuthorCard.astro"
 import MetaPage from "@/components/MetaPage.astro"
 import Layout from "@/layouts/Layout.astro"
@@ -10,7 +11,7 @@ const authors = (await getCollection("authors")).sort((a, b) =>
 ---
 
 <Layout>
-  <MetaPage slot="head" title="Authors" />
+  <MetaPage slot="head" title={SITE.authorsTitle} />
   <ul>
     {authors.map((author) => <AuthorCard author={author} />)}
   </ul>

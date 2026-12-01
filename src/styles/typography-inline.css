@@ -1,7 +1,7 @@
 prose-content {
   a {
     --underline: var(--muted-foreground);
-    color: var(--foreground);
+    color: var(--primary);
   }
 
   :is(strong, b) {

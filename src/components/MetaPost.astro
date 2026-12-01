@@ -17,7 +17,7 @@ const authorNames = authors.map((author) => author.data.name)
 const url = new URL(Astro.url.pathname, base)
 const canonical = new URL(canonicalPath ?? Astro.url.pathname, base)
 const ogImage = image
-  ? new URL(image.src, base)
+  ? new URL(typeof image === "string" ? image : image.src, base)
   : new URL(SITE.defaultPostImage, base)
 ---
 
@@ -44,4 +44,5 @@ const ogImage = image
   )}
 
 <meta property="article:published_time" content={date.toISOString()}>
+{post.data.updatedDate && <meta property="article:modified_time" content={post.data.updatedDate.toISOString()} />}
 {authorNames.map((name) => <meta property="article:author" content={name} />)}
