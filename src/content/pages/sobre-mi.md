@@ -1,6 +1,6 @@
 ---
 title: Sobre mí
-description: Presentación personal
-draft: true
+description: Presentación personal.
+draft: false
 ---
-Escribe aquí tu presentación.
+No hay mucho que decir.
