@@ -1,11 +1,11 @@
 ---
-name: "enscribe"
-pronouns: "he/him"
-avatar: "https://avatars.githubusercontent.com/u/71956291?v=4"
-bio: "d(-_-)b"
-mail: "jason@enscribe.dev"
+name: kateuka
+pronouns: ""
+avatar: https://avatars.githubusercontent.com/u/17733207?v=4
+bio: ¯\_(ツ)_/¯
+mail: ivan@kateuka.org
 socials:
-  website: "https://enscribe.dev"
-  twitter: "https://twitter.com/enscrbe"
-  github: "https://github.com/jktrn"
+  website: https://kateuka.org
+  github: https://github.com/kxteuka
+  twitter: https://twitter.com/kxteuka
 ---
