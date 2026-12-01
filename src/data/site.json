@@ -1,48 +1,41 @@
 {
-  "title": "astro-erudite",
-  "description": "An opinionated, unstyled blogging template built with Astro.",
-  "locale": "en-US",
-  "dir": "ltr",
+  "title": "kateuka",
+  "description": "An opinionated blog by Kateuka.",
   "url": "https://kateuka.org",
+  "locale": "en-EN",
+  "dir": "ltr",
   "logo": "",
   "favicon": "",
-  "defaultPageImage": "/static/opengraph-image.png",
-  "defaultPostImage": "/static/1200x630.png",
   "footer": "",
   "navigation": [
     {
-      "href": "/blog",
-      "label": "Blog"
+      "label": "Blog",
+      "href": "/blog"
     },
     {
-      "href": "/projects",
-      "label": "Projects"
+      "label": "Projects",
+      "href": "/projects"
     },
     {
-      "href": "/authors",
-      "label": "Authors"
+      "label": "Authors",
+      "href": "/authors"
     }
   ],
   "socials": [
     {
-      "href": "https://github.com/jktrn",
       "label": "GitHub",
+      "href": "https://github.com/kxteuka",
       "icon": "github"
     },
     {
-      "href": "https://twitter.com/enscrbe",
       "label": "Twitter",
+      "href": "https://twitter.com/kxteuka",
       "icon": "twitter"
     },
     {
-      "href": "mailto:jason@enscribe.dev",
       "label": "Email",
+      "href": "mailto:ivan@kateuka.org",
       "icon": "email"
-    },
-    {
-      "href": "/rss.xml",
-      "label": "RSS",
-      "icon": "rss"
     }
   ],
   "blogTitle": "Blog",
